@@ -975,6 +975,15 @@ export default function Hospital3D() {
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingPhase, setLoadingPhase] = useState(0);
   const [loadingVisible, setLoadingVisible] = useState(true);
+
+  // 加载提示文字循环
+  const loadingMessages = [
+    "正在初始化3D场景...",
+    "正在加载智能体数据...",
+    "正在构建医院模型...",
+    "正在加载组织架构...",
+    "正在准备就绪..."
+  ];
   
   // 响应式断点
   const isMobile = useMediaQuery({ query: '(max-width: 768px)' } as MediaQueryAllQueryable);
@@ -1130,6 +1139,15 @@ export default function Hospital3D() {
           )}
           <Col xs={24} sm={24} md={6} lg={6} xl={6} style={{ textAlign: isMobile ? 'center' : 'right', marginTop: isMobile ? 8 : 0 }}>
             <Space size={isMobile ? 4 : "middle"} wrap>
+              <Button 
+                type="primary" 
+                size={isMobile ? 'small' : 'middle'}
+                icon={<TeamOutlined />} 
+                onClick={() => navigate('/admin')}
+                style={{ background: '#722ed1', borderColor: '#722ed1' }}
+              >
+                {isMobile ? '管理' : '管理平台'}
+              </Button>
               <Button 
                 type="primary" 
                 size={isMobile ? 'small' : 'middle'}

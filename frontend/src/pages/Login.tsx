@@ -14,7 +14,7 @@ export default function Login() {
     try {
       await login(values.username, values.password);
       message.success('登录成功');
-      navigate('/');
+      navigate('/admin');
     } catch (e) {
       message.error((e as Error).message || '登录失败');
     } finally {
